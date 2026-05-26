@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>拍菜识谱</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/health-badge.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Capacitor（APP环境） -->
+  <script type="module" src="https://unpkg.com/@capacitor/core@latest/dist/capacitor.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header class="app-header">
+      <h1 class="app-title">拍菜识谱</h1>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-page="home">首页</button>
+        <button class="nav-tab" data-page="dishes">菜品库</button>
+        <button class="nav-tab" data-page="picker">吃什么</button>
+        <button class="nav-tab" data-page="shopping">清单</button><button class="nav-tab" data-page="settings">设置</button>
+      </nav>
+    </header>
+
+    <!-- 页面容器 -->
+    <main class="page-container" id="pageContainer"></main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- 全屏 Loading -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none">
+      <div class="loading-spinner"></div>
+      <p class="loading-text" id="loadingText">识别中...</p>
+    </div>
+  </div>
+
+  <!-- 独立模式核心模块（数据库、AI、图片存储） -->
+  <script src="/js/sql-wasm.js"></script>
+  <script src="/js/standalone.js"></script>
+  <!-- Capacitor 桥接（APP环境） -->
+  <script type="module" src="/js/capacitor-bridge.js"></script>
+  <!-- 应用逻辑 -->
+  <script src="/js/app.js"></script>
+</body>
+</html>

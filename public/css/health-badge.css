@@ -1,0 +1,5 @@
+/* 健康标签样式 */
+.health-badge-wrapper{margin-top:10px}
+.health-badge{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;padding:4px 10px;border-radius:20px;font-weight:600}
+.health-badge.healthy{background:#ecfdf5;color:var(--green);border:1.5px solid var(--green)}
+.health-badge.normal{background:#fef2f2;color:var(--red);border:1.5px solid var(--red)}
